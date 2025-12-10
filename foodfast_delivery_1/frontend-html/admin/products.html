@@ -1,0 +1,103 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản lý món ăn - FoodFast Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-red-800 text-white min-h-screen p-6">
+            <h1 class="text-3xl font-bold mb-10">ADMIN PANEL</h1>
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block py-3 px-4 hover:bg-red-700 rounded">Dashboard</a></li>
+                <li><a href="users.html" class="block py-3 px-4 hover:bg-red-700 rounded">Người dùng</a></li>
+                <li><a href="restaurants.html" class="block py-3 px-4 hover:bg-red-700 rounded">Nhà hàng</a></li>
+                <li><a href="products.html" class="block py-3 px-4 bg-red-700 rounded font-bold">Món ăn</a></li>
+                <li><a href="orders.html" class="block py-3 px-4 hover:bg-red-700 rounded">Đơn hàng</a></li>
+                <li><a href="drones.html" class="block py-3 px-4 hover:bg-red-700 rounded">Drone</a></li>
+                <li><a href="../login.html" class="block py-3 px-4 hover:bg-red-700 rounded mt-20">Đăng xuất</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-10">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-4xl font-bold text-gray-800">Quản lý món ăn</h2>
+                <button onclick="openAddProductModal()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-bold transition">
+                    + Thêm món mới
+                </button>
+            </div>
+
+            <!-- Bảng danh sách món ăn -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-200 text-gray-700 uppercase text-sm">
+                        <tr>
+                            <th class="px-6 py-4">ID</th>
+                            <th class="px-6 py-4">Tên món</th>
+                            <th class="px-6 py-4">Giá (VNĐ)</th>
+                            <th class="px-6 py-4">Nhà hàng</th>
+                            <th class="px-6 py-4">Trạng thái</th>
+                            <th class="px-6 py-4 text-center">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTable" class="divide-y divide-gray-200">
+                        <!-- Dữ liệu sẽ được JS đổ vào đây -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Thêm/Sửa món ăn -->
+    <div id="productModal" class="fixed inset-0 bg-black bg-opacity-60 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-2xl p-8">
+            <h3 id="modalProductTitle" class="text-3xl font-bold text-gray-800 mb-6">Thêm món ăn mới</h3>
+            <input type="hidden" id="productId">
+
+            <div class="grid grid-cols-2 gap-6 mb-6">
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Tên món ăn</label>
+                    <input id="productName" type="text" placeholder="VD: Cơm tấm sườn bì" class="w-full p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Giá bán (VNĐ)</label>
+                    <input id="productPrice" type="number" placeholder="45000" class="w-full p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 font-medium mb-2">Thuộc nhà hàng</label>
+                <select id="productRestaurantId" class="w-full p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                    <!-- Option sẽ được JS đổ vào -->
+                </select>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-gray-700 font-medium mb-2">Mô tả món ăn (tùy chọn)</label>
+                <textarea id="productDescription" rows="3" placeholder="Mô tả ngắn về món ăn..." class="w-full p-4 border rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+            </div>
+
+            <div class="flex gap-4 justify-end">
+                <button onclick="saveProduct()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-bold transition">
+                    Lưu món ăn
+                </button>
+                <button onclick="closeModal('productModal')" class="bg-gray-500 hover:bg-gray-600 text-white px-8 py-3 rounded-lg font-bold transition">
+                    Hủy bỏ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/admin.js"></script>
+    <script>
+        // Tự động tải danh sách món ăn + danh sách nhà hàng để chọn
+        loadProductsAdmin();
+        loadRestaurantOptionsForProduct();  // Hàm trong admin.js
+    </script>
+</body>
+</html>

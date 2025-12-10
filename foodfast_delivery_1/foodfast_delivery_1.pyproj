@@ -1,0 +1,99 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>82442bf6-6f12-4777-bb86-05ddf104294d</ProjectGuid>
+    <ProjectHome>.</ProjectHome>
+    <StartupFile>test_connection.py</StartupFile>
+    <SearchPath>
+    </SearchPath>
+    <WorkingDirectory>.</WorkingDirectory>
+    <OutputPath>.</OutputPath>
+    <Name>foodfast_delivery_1</Name>
+    <RootNamespace>foodfast_delivery_1</RootNamespace>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+    <DebugSymbols>true</DebugSymbols>
+    <EnableUnmanagedDebugging>false</EnableUnmanagedDebugging>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="app\core\security.py" />
+    <Compile Include="app\database\database.py" />
+    <Compile Include="app\database\__init__.py" />
+    <Compile Include="app\dependencies.py" />
+    <Compile Include="app\main.py" />
+    <Compile Include="app\models\base.py" />
+    <Compile Include="app\models\drone.py" />
+    <Compile Include="app\models\order.py" />
+    <Compile Include="app\models\order_item.py" />
+    <Compile Include="app\models\payment.py" />
+    <Compile Include="app\models\product.py" />
+    <Compile Include="app\models\restaurant.py" />
+    <Compile Include="app\models\user.py" />
+    <Compile Include="app\models\__init__.py" />
+    <Compile Include="app\routers\admin.py" />
+    <Compile Include="app\routers\auth.py" />
+    <Compile Include="app\routers\cart.py" />
+    <Compile Include="app\routers\customer.py" />
+    <Compile Include="app\routers\order.py" />
+    <Compile Include="app\routers\product.py" />
+    <Compile Include="app\routers\restaurant.py" />
+    <Compile Include="app\routers\restaurant_owner.py" />
+    <Compile Include="app\routers\__init__.py" />
+    <Compile Include="app\schemas\cart.py" />
+    <Compile Include="app\schemas\order.py" />
+    <Compile Include="app\schemas\product.py" />
+    <Compile Include="app\schemas\token.py" />
+    <Compile Include="app\schemas\user.py" />
+    <Compile Include="app\utils\security.py" />
+    <Compile Include="app\__init__.py" />
+    <Compile Include="config.py" />
+    <Compile Include="create_db.py" />
+    <Compile Include="test_connection.py" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include=".env" />
+    <Content Include="frontend-html\admin\drones.html" />
+    <Content Include="frontend-html\admin\index.html" />
+    <Content Include="frontend-html\admin\orders.html" />
+    <Content Include="frontend-html\admin\products.html" />
+    <Content Include="frontend-html\admin\restaurants.html" />
+    <Content Include="frontend-html\admin\users.html" />
+    <Content Include="frontend-html\assets\js\admin.js" />
+    <Content Include="frontend-html\assets\js\main.js" />
+    <Content Include="frontend-html\cart.html" />
+    <Content Include="frontend-html\index.html" />
+    <Content Include="frontend-html\login.html" />
+    <Content Include="frontend-html\order-tracking.html" />
+    <Content Include="frontend-html\register.html" />
+    <Content Include="frontend-html\restaurant.html" />
+    <Content Include="requirements.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="app\" />
+    <Folder Include="app\database\" />
+    <Folder Include="app\models\" />
+    <Folder Include="app\core\" />
+    <Folder Include="app\routers\" />
+    <Folder Include="app\schemas\" />
+    <Folder Include="app\utils\" />
+    <Folder Include="frontend-html\admin\" />
+    <Folder Include="frontend-html\assets\" />
+    <Folder Include="frontend-html\assets\js\" />
+    <Folder Include="frontend-html\images\" />
+    <Folder Include="frontend-html\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
+  <!-- Uncomment the CoreCompile target to enable the Build command in
+       Visual Studio and specify your pre- and post-build commands in
+       the BeforeBuild and AfterBuild targets below. -->
+  <!--<Target Name="CoreCompile" />-->
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+</Project>

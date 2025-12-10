@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - FoodFast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <div class="flex">
+        <!-- Sidebar -->
+        <div class="w-64 bg-red-800 text-white min-h-screen p-6">
+            <h1 class="text-3xl font-bold mb-10">ADMIN PANEL</h1>
+            <ul class="space-y-4">
+                <li><a href="index.html" class="block py-3 px-4 bg-red-700 rounded">Dashboard</a></li>
+                <li><a href="users.html" class="block py-3 px-4 hover:bg-red-700 rounded">Người dùng</a></li>
+                <li><a href="restaurants.html" class="block py-3 px-4 hover:bg-red-700 rounded">Nhà hàng</a></li>
+                <li><a href="products.html" class="block py-3 px-4 hover:bg-red-700 rounded">Món ăn</a></li>
+                <li><a href="orders.html" class="block py-3 px-4 hover:bg-red-700 rounded">Đơn hàng</a></li>
+                <li><a href="drones.html" class="block py-3 px-4 hover:bg-red-700 rounded">Drone</a></li>
+                <li><a href="../login.html" class="block py-3 px-4 hover:bg-red-700 rounded mt-10">Đăng xuất</a></li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="flex-1 p-10">
+            <h2 class="text-4xl font-bold text-gray-800 mb-8">Tổng quan hệ thống</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <i class="fas fa-users text-5xl text-blue-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold" id="totalUsers">0</h3>
+                    <p class="text-gray-600">Người dùng</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <i class="fas fa-store text-5xl text-green-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold" id="totalRestaurants">0</h3>
+                    <p class="text-gray-600">Nhà hàng</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <i class="fas fa-shopping-cart text-5xl text-red-600 mb-4"></i>
+                    <h3 class="text-2xl font-bold" id="totalOrders">0</h3>
+                    <p class="text-gray-600">Đơn hàng hôm nay</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../assets/js/admin.js"></script>
+    <script>loadDashboard();</script>
+</body>
+</html>

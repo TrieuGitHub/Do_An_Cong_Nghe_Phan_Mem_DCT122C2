@@ -1,0 +1,29 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu nhà hàng - FoodFast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="bg-red-600 text-white p-6">
+        <div class="container mx-auto flex justify-between">
+            <a href="index.html" class="text-2xl"><i class="fas fa-arrow-left"></i> Quay lại</a>
+            <a href="cart.html" class="text-2xl"><i class="fas fa-shopping-cart"></i></a>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-8">
+        <h1 id="restaurantName" class="text-4xl font-bold mb-4"></h1>
+        <div id="productList" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const restaurantId = urlParams.get('id');
+    loadRestaurantDetail(restaurantId);
+    </script>
+</body>
+</html>

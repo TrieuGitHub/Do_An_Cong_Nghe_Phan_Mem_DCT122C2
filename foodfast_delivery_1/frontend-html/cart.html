@@ -1,0 +1,31 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Giỏ hàng - FoodFast</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <header class="bg-red-600 text-white p-6">
+        <a href="index.html" class="text-2xl"><i class="fas fa-arrow-left"></i></a>
+    </header>
+
+    <main class="container mx-auto p-8">
+        <h1 class="text-4xl font-bold mb-8">Giỏ hàng của bạn</h1>
+        <div id="cartItems"></div>
+        <div class="mt-8">
+            <textarea id="address" placeholder="Nhập địa chỉ giao hàng" class="w-full p-4 border rounded-lg mb-4" required></textarea>
+            <label><input type="checkbox" id="use_drone"> Giao bằng Drone (+50,000đ)</label>
+            <button onclick="placeOrder()" class="w-full bg-red-600 text-white py-4 text-xl font-bold rounded-lg mt-6">
+                Đặt hàng ngay
+            </button>
+        </div>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script>
+    loadCart();
+    </script>
+</body>
+</html>
